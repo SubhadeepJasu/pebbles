@@ -35,6 +35,7 @@ class PythonWindow(Pebbles.MainWindow):
 
         self.programmer_calc = ProgrammersCalculator(self._memory)
 
+        self.connect("on_change_decimal_places", self._on_change_decimal_places)
         self.connect("on_evaluate", self._evaluate)
         self.connect("on_memory_recall", self._memory_recall)
         self.connect("on_memory_clear", self._memory_clear)
@@ -57,6 +58,10 @@ class PythonWindow(Pebbles.MainWindow):
         self.connect("on_programmer_convert_token", self._on_prog_convert_ns)
         self.connect("on_programmer_str_to_bool_arr", self._on_prog_str_to_bool_arr)
         self.connect("on_programmer_change_exp_num_sys", self._on_prog_change_exp_num_sys)
+
+
+    def _on_change_decimal_places(self, _, decimal_places:int):
+        Utils.float_accuracy = decimal_places
 
 
     def _evaluate(self, _, data:str):

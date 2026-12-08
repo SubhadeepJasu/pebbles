@@ -27,9 +27,10 @@ class Utils():
         format_string = f"{{:.{Utils.float_accuracy}f}}"
         rounded_value = format_string.format(x)
 
-        # Remove trailing zeros and the decimal point if not needed
-        return rounded_value.rstrip('0').rstrip(Pebbles.get_local_radix_symbol()) \
-            if Pebbles.get_local_radix_symbol() in rounded_value else rounded_value
+        if '.' in rounded_value:
+            rounded_value = rounded_value.rstrip('0').rstrip('.')
+
+        return rounded_value
 
 
     @staticmethod

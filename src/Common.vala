@@ -309,4 +309,19 @@ namespace Pebbles {
 
         return output_builder.str;
     }
+
+    /**
+     * Clean a number string by removing local separator symbols and
+     * replacing the local radix symbol with a dot.
+     */
+    public static string clean_number_string (string text) {
+        return text
+        .replace (get_local_separator_symbol (), "")
+        .replace (get_local_radix_symbol (), ".");
+    }
+
+    public static string format_number_string (string text) {
+        print("Formatting number string: %s\n", text);
+        return insert_separator_symbol (text.replace (".", get_local_radix_symbol ()));
+    }
 }

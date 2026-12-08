@@ -83,14 +83,14 @@ namespace Pebbles {
                 if (entry_formatter != null) {
                     entry_formatter.disabled = true;
                     main_entry.text = window.on_programmer_change_exp_num_sys (
-                        main_entry.text,
+                        clean_number_string(main_entry.text),
                         settings.number_system,
                         settings.global_word_length
                     );
                     main_entry.set_position (-1);
                     entry_formatter.disabled = false;
                     var answer_text = window.on_programmer_convert_token (
-                        main_label.get_text (),
+                        clean_number_string(main_label.label),
                         _number_system,
                         value,
                         settings.global_word_length
@@ -285,7 +285,7 @@ namespace Pebbles {
 
                 var root_object = parser.get_root ().get_object ();
                 var current_number_system = (NumberSystem) root_object.get_int_member ("numberSystem");
-                var token = root_object.get_string_member ("token");
+                var token = clean_number_string(root_object.get_string_member ("token"));
 
                 if (root_object.get_string_member ("tokenTypeS") == "operand") {
                     dec_number_value = window.on_programmer_convert_token (
@@ -337,7 +337,7 @@ namespace Pebbles {
             }
 
             if (full_expression.chug () != "") {
-                window.on_programmer_populate_token_array (full_expression, number_system);
+                window.on_programmer_populate_token_array (clean_number_string(full_expression), number_system);
             }
 
             return false;

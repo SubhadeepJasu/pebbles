@@ -148,7 +148,7 @@ namespace Pebbles {
                 (int) from_unit.selected,
                 (int) to_unit.selected
             );
-            to_entry.text = result;
+            to_entry.text = format_number_string (result);
 
             save_state (settings);
             allow_change = true;
@@ -166,7 +166,7 @@ namespace Pebbles {
                     (int) to_unit.selected,
                     (int) from_unit.selected
                 );
-                to_entry.text = result;
+                to_entry.text = format_number_string (result);
             }
 
             save_state (settings);
@@ -184,7 +184,7 @@ namespace Pebbles {
                     (int) from_unit.selected,
                     (int) to_unit.selected
                 );
-                from_entry.text = result;
+                from_entry.text = format_number_string (result);
             }
 
             save_state (settings);
