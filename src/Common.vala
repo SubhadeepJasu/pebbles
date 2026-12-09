@@ -321,7 +321,10 @@ namespace Pebbles {
     }
 
     public static string format_number_string (string text) {
-        print("Formatting number string: %s\n", text);
+        if (text.contains ("i") || text.contains ("j")) {
+            return text.replace (".", get_local_radix_symbol ());
+        }
+
         return insert_separator_symbol (text.replace (".", get_local_radix_symbol ()));
     }
 }

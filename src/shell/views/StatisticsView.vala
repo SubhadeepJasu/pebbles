@@ -399,7 +399,7 @@ namespace Pebbles {
         public void on_click_last_ans () {
             var window = (MainWindow) get_ancestor (typeof (MainWindow));
             var result = window.on_get_last_result (shift_button.active ? Context.GLOBAL : Context.STATISTICS);
-            display.write (clean_number_string(result));
+            display.write (format_number_string (result));
         }
 
         public override void focus_main () {

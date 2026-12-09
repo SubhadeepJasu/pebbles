@@ -45,7 +45,7 @@ class GraphingCalculator:
                     'eq': eq,
                     'calc': ScientificCalculator(
                         json.dumps({
-                            'input': eq.get_expression(),
+                            'input': eq.get_clean_expression(),
                             'angleMode': int(payload.get_angle_unit())
                         }),
                         self.memory,

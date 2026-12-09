@@ -125,20 +125,23 @@ namespace Pebbles {
 
         [GtkCallback]
         public void set_limit_a (Gtk.Editable entry) {
-            limit_a = double.parse (entry.text);
-            settings.last_input_calculus_lower_lim = clean_number_string(entry.text);
+            var _text = clean_number_string(entry.text);
+            limit_a = double.parse (_text);
+            settings.last_input_calculus_lower_lim = _text;
         }
 
         [GtkCallback]
         public void set_limit_b (Gtk.Editable entry) {
-            limit_b = double.parse (entry.text);
-            settings.last_input_calculus_upper_lim = clean_number_string(entry.text);
+            var _text = clean_number_string(entry.text);
+            limit_b = double.parse (_text);
+            settings.last_input_calculus_upper_lim = _text;
         }
 
         [GtkCallback]
         public void set_limit_x (Gtk.Editable entry) {
-            limit_x = double.parse (entry.text);
-            settings.last_input_calculus_x = clean_number_string(entry.text);
+            var _text = clean_number_string(entry.text);
+            limit_x = double.parse (_text);
+            settings.last_input_calculus_x = _text;
         }
 
         [GtkCallback]
@@ -149,19 +152,19 @@ namespace Pebbles {
 
         [GtkCallback]
         protected void insert_from_history (string? text) {
-            write (text);
+            write (text.replace (".", get_local_radix_symbol ()));
         }
 
         [GtkCallback]
         protected void recall_history (HistoryModel data) {
-            main_entry.set_text (data.input);
+            main_entry.set_text (data.input.replace (".", get_local_radix_symbol ()));
             main_entry.set_position ((int) main_entry.text_length);
-            main_label.set_text (data.result);
+            main_label.set_text (format_number_string (data.result));
             if (data.metadata.metadata_2 == 1) {
-                limit_entry_a.text = data.metadata.metadata_3;
-                limit_entry_b.text = data.metadata.metadata_4;
+                limit_entry_a.text = data.metadata.metadata_3.replace (".", get_local_radix_symbol ());
+                limit_entry_b.text = data.metadata.metadata_4.replace (".", get_local_radix_symbol ());
             } else {
-                limit_entry_der.text = data.metadata.metadata_3;
+                limit_entry_der.text = data.metadata.metadata_3.replace (".", get_local_radix_symbol ());
             }
         }
 

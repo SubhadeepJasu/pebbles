@@ -192,14 +192,14 @@ namespace Pebbles {
 
         [GtkCallback]
         protected void insert_from_history (string? text) {
-            write (text);
+            write (text.replace (".", get_local_radix_symbol ()));
         }
 
         [GtkCallback]
         protected void recall_history (HistoryModel data) {
-            main_entry.set_text (data.input);
+            main_entry.set_text (data.input.replace (".", get_local_radix_symbol ()));
             main_entry.set_position ((int) main_entry.text_length);
-            main_label.set_text (data.result);
+            main_label.set_text (format_number_string (data.result));
         }
 
         public override void copy () {

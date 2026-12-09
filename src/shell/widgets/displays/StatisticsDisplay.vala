@@ -614,7 +614,7 @@ namespace Pebbles {
             }
 
             refresh_all_cells (msl);
-            main_label.set_text (data.result);
+            main_label.set_text (format_number_string (data.result));
         }
 
         public void focus_default () {

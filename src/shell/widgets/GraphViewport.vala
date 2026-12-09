@@ -291,21 +291,8 @@ namespace Pebbles {
             var zoomed_width = renderer.get_width () / zoom_x;
             var zoomed_height = renderer.get_height () / zoom_y;
 
-            // Clean equations of seperators and local radix symbols in a copy
-            var cleaned_equations = new EquationModel[equations?.length ?? 0];
-            if (equations != null) {
-                for (int i = 0; i < equations.length; i++) {
-                    var eq = equations[i];
-                    cleaned_equations[i] = new EquationModel (
-                        eq.index,
-                        clean_number_string(eq.expression),
-                        eq.radial_coord_mode
-                    );
-                }
-            }
-
             var payload = new GraphPayloadModel () {
-                equations = cleaned_equations,
+                equations = equations,
                 angle_unit = angle_unit,
                 var_a = var_a,
                 var_b = var_b,

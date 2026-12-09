@@ -119,7 +119,9 @@ namespace Pebbles {
             input_label.add_css_class ("history-input");
             box.append (input_label);
 
-            var output_label = new Gtk.Label ("= " + format_number_string(model.result)) {
+            var output_label = new Gtk.Label ("= " + (history_display.context == Context.PROGRAMMER
+                ? model.result
+                : format_number_string (model.result))) {
                 halign = END
             };
             output_label.add_css_class ("history-output");
