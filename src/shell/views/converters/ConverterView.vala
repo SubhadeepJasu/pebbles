@@ -148,7 +148,7 @@ namespace Pebbles {
                 (int) from_unit.selected,
                 (int) to_unit.selected
             );
-            to_entry.text = result;
+            to_entry.text = result.replace (".", get_local_radix_symbol ());
 
             save_state (settings);
             allow_change = true;
@@ -166,7 +166,7 @@ namespace Pebbles {
                     (int) to_unit.selected,
                     (int) from_unit.selected
                 );
-                to_entry.text = result;
+                to_entry.text = result.replace (".", get_local_radix_symbol ());
             }
 
             save_state (settings);
@@ -184,7 +184,7 @@ namespace Pebbles {
                     (int) from_unit.selected,
                     (int) to_unit.selected
                 );
-                from_entry.text = result;
+                from_entry.text = result.replace (".", get_local_radix_symbol ());
             }
 
             save_state (settings);
@@ -237,12 +237,14 @@ namespace Pebbles {
             from_unit.selected = settings.get_uint (key_prefix + Settings.KEY_CONV_FROM_UNIT_SUFFIX);
             to_unit.selected = settings.get_uint (key_prefix + Settings.KEY_CONV_TO_UNIT_SUFFIX);
             var window = ((MainWindow) get_ancestor (typeof (MainWindow)));
-            from_entry.text = settings.get_string (key_prefix + Settings.KEY_CONV_FROM_SUFFIX);
+            from_entry.text = settings.get_string (key_prefix + Settings.KEY_CONV_FROM_SUFFIX)
+                .replace (".", get_local_radix_symbol ());
             if (from_entry.text == "") {
                 from_entry.text = "0";
             }
             to_entry.text = window.unit_converter_evaluate (context, conversion_factors,
-                from_entry.text, (int) to_unit.selected, (int) from_unit.selected);
+                from_entry.text, (int) to_unit.selected, (int) from_unit.selected)
+                .replace (".", get_local_radix_symbol ());
             allow_change = true;
             focused_entry = from_entry;
             focused_entry.grab_focus_without_selecting ();
@@ -256,7 +258,7 @@ namespace Pebbles {
             }
 
             var key_prefix = context.replace (".", "-");
-            settings.set_string (key_prefix + Settings.KEY_CONV_FROM_SUFFIX, from_entry.text);
+            settings.set_string (key_prefix + Settings.KEY_CONV_FROM_SUFFIX, clean_number_string (from_entry.text));
             settings.set_uint (key_prefix + Settings.KEY_CONV_FROM_UNIT_SUFFIX, from_unit.selected);
             settings.set_uint (key_prefix + Settings.KEY_CONV_TO_UNIT_SUFFIX, to_unit.selected);
         }

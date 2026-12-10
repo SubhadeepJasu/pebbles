@@ -35,6 +35,7 @@ class PythonWindow(Pebbles.MainWindow):
 
         self.programmer_calc = ProgrammersCalculator(self._memory)
 
+        self.connect("on_change_decimal_places", self._on_change_decimal_places)
         self.connect("on_evaluate", self._evaluate)
         self.connect("on_memory_recall", self._memory_recall)
         self.connect("on_memory_clear", self._memory_clear)
@@ -57,6 +58,10 @@ class PythonWindow(Pebbles.MainWindow):
         self.connect("on_programmer_convert_token", self._on_prog_convert_ns)
         self.connect("on_programmer_str_to_bool_arr", self._on_prog_str_to_bool_arr)
         self.connect("on_programmer_change_exp_num_sys", self._on_prog_change_exp_num_sys)
+
+
+    def _on_change_decimal_places(self, _, decimal_places:int):
+        Utils.float_accuracy = decimal_places
 
 
     def _evaluate(self, _, data:str):
@@ -300,11 +305,11 @@ Attempting to make a table with the previous series.")
     def _on_prog_populate_token_array(self, _, exp, number_system):
         self.programmer_calc.populate_token_array(exp, number_system)
 
-    # pylint: disable=too-many-arguments, too-many-positional-arguments
+    # pylint: disable=too-many-arguments
     def _on_prog_convert_ns(self, _, exp, ns_a, ns_b, wrd_length, format_bin=False):
         self.programmer_calc.wrd_length = wrd_length
         return self.programmer_calc.convert_number_system(exp, ns_a, ns_b, format_bin)
-    # pylint: enable=too-many-arguments, too-many-positional-arguments
+    # pylint: enable=too-many-arguments
 
 
     def _on_prog_str_to_bool_arr(self, _, s, ns, wrd_length):

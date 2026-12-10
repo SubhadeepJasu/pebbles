@@ -113,13 +113,15 @@ namespace Pebbles {
             var box = new Gtk.Box (VERTICAL, 2);
             set_child (box);
 
-            var input_label = new Gtk.Label (model.input) {
+            var input_label = new Gtk.Label (model.input.replace (".", get_local_radix_symbol ())) {
                 halign = END
             };
             input_label.add_css_class ("history-input");
             box.append (input_label);
 
-            var output_label = new Gtk.Label ("= " + model.result) {
+            var output_label = new Gtk.Label ("= " + (history_display.context == Context.PROGRAMMER
+                ? model.result
+                : format_number_string (model.result))) {
                 halign = END
             };
             output_label.add_css_class ("history-output");

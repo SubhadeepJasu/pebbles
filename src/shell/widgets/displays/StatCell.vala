@@ -52,7 +52,7 @@ namespace Pebbles {
 
             changed.connect (() => {
                 double _value;
-                var parsed = double.try_parse (text, out _value);
+                var parsed = double.try_parse (clean_number_string (text), out _value);
                 if (parsed && value != _value) {
                     value = _value;
                     //  var max_cols = window.on_stat_cell_update (_value, (int) index, (int) series_index);
@@ -66,7 +66,8 @@ namespace Pebbles {
         public void refresh () {
             if (window != null) {
                 block_change_signal = true;
-                text = window.on_stat_cell_query ((int) index, (int) series_index);
+                var _text = window.on_stat_cell_query ((int) index, (int) series_index);
+                text = _text.replace (".", get_local_radix_symbol ());
                 block_change_signal = false;
             }
         }

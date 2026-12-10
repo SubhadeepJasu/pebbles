@@ -21,7 +21,7 @@ You can install Pebbles by compiling it from source, here's a list of required d
  - `gtk 4`
  - `granite 7`
  - `glib-2.0`
- - `libsoup-2.4`
+ - `libsoup-3.0`
  - `gobject-2.0`
  - `libadwaita 1`
  - `meson`

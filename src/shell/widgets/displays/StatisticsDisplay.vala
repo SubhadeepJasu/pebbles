@@ -116,7 +116,7 @@ namespace Pebbles {
         construct {
             plot_area.set_draw_func (draw_figure);
             settings = Pebbles.Settings.get_default ();
-            main_label.label = settings.last_output_statistics;
+            main_label.label = format_number_string (settings.last_output_statistics);
 
             add_tick_callback (() => {
                 if (plot_width != plot_area.get_width () || plot_height != plot_area.get_height ()) {
@@ -402,9 +402,9 @@ namespace Pebbles {
             if (result != "E") {
                 add_css_class ("fade");
                 Timeout.add (100, () => {
-                    main_label.label = result;
+                    main_label.label = format_number_string (result);
                     remove_css_class ("fade");
-                    settings.last_output_statistics = result;
+                    settings.last_output_statistics = clean_number_string (result);
                     return false;
                 });
             } else {
@@ -614,7 +614,7 @@ namespace Pebbles {
             }
 
             refresh_all_cells (msl);
-            main_label.set_text (data.result);
+            main_label.set_text (format_number_string (data.result));
         }
 
         public void focus_default () {
