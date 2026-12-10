@@ -4,8 +4,8 @@
 
 """Tokenizer"""
 
-from pebbles.core.utils import Utils
 from gi.repository import Pebbles
+from pebbles.core.utils import Utils
 
 class Tokenizer():
     """Tokenizer used to convert input expression into meaningful tokens."""
@@ -210,7 +210,8 @@ class Tokenizer():
     @staticmethod
     def _is_number(exp: str, support_hex: bool = False) -> bool:
         if support_hex:
-            return exp.endswith(tuple([str(i) for i in range(0, 10)] + ['.', 'x'] + [ 'a', 'b', 'c', 'd', 'e', 'f' ]))
+            return exp.endswith(tuple([str(i) for i in range(0, 10)] + \
+                                      ['.', 'x'] + [ 'a', 'b', 'c', 'd', 'e', 'f' ]))
         return exp.endswith(tuple([str(i) for i in range(0, 10)] + ['.', 'x']))
 
 

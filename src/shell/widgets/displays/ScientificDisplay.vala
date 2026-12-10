@@ -49,8 +49,8 @@ namespace Pebbles {
                             return true;
                         }
 
-                        main_label.label = format_number_string(settings.last_output_scientific);
-                        main_entry.text = settings.last_input_scientific.replace (".", get_local_radix_symbol());
+                        main_label.label = format_number_string (settings.last_output_scientific);
+                        main_entry.text = settings.last_input_scientific.replace (".", get_local_radix_symbol ());
                         main_entry.grab_focus_without_selecting ();
                         main_entry.set_position (-1);
                         history_display.visible = true;
@@ -59,8 +59,8 @@ namespace Pebbles {
                         return false;
                     });
                 } else {
-                    main_label.label = format_number_string(settings.last_output_scientific);
-                    main_entry.text = settings.last_input_scientific.replace (".", get_local_radix_symbol());
+                    main_label.label = format_number_string (settings.last_output_scientific);
+                    main_entry.text = settings.last_input_scientific.replace (".", get_local_radix_symbol ());
                     main_entry.grab_focus_without_selecting ();
                     main_entry.set_position (-1);
                     history_display.visible = true;
@@ -124,16 +124,16 @@ namespace Pebbles {
         [GtkCallback]
         public void input () {
             on_input (main_entry.text.replace (get_local_separator_symbol (), ""));
-            settings.last_input_scientific = clean_number_string(main_entry.text);
+            settings.last_input_scientific = clean_number_string (main_entry.text);
         }
 
         public void show_result (string result) {
             if (result != "E") {
                 add_css_class ("fade");
                 Timeout.add (100, () => {
-                    main_label.label = format_number_string(result);
+                    main_label.label = format_number_string (result);
                     remove_css_class ("fade");
-                    settings.last_output_scientific = clean_number_string(main_label.label);
+                    settings.last_output_scientific = clean_number_string (main_label.label);
                     if (settings.result_flow) {
                         main_entry.text = main_label.label.replace (get_local_separator_symbol (), "");
                         main_entry.set_position (-1);

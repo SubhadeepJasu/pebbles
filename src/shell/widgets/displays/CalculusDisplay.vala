@@ -77,8 +77,8 @@ namespace Pebbles {
             });
 
             set_angle_unit (settings.global_angle_unit);
-            main_entry.text = settings.last_input_calculus.replace (".", get_local_radix_symbol());
-            main_label.label = format_number_string(settings.last_output_calculus);
+            main_entry.text = settings.last_input_calculus.replace (".", get_local_radix_symbol ());
+            main_label.label = format_number_string (settings.last_output_calculus);
 
             right_click_gesture = new Gtk.GestureClick ();
             right_click_gesture.set_button (Gdk.BUTTON_SECONDARY);
@@ -88,8 +88,8 @@ namespace Pebbles {
 
             if (settings.load_last_session) {
                 limit_entry_a.text = format_number_string (settings.last_input_calculus_lower_lim);
-                limit_entry_b.text = format_number_string(settings.last_input_calculus_upper_lim);
-                limit_entry_der.text = format_number_string(settings.last_input_calculus_x);
+                limit_entry_b.text = format_number_string (settings.last_input_calculus_upper_lim);
+                limit_entry_der.text = format_number_string (settings.last_input_calculus_x);
             }
 
             focus_controller_main = new Gtk.EventControllerFocus ();
@@ -125,21 +125,21 @@ namespace Pebbles {
 
         [GtkCallback]
         public void set_limit_a (Gtk.Editable entry) {
-            var _text = clean_number_string(entry.text);
+            var _text = clean_number_string (entry.text);
             limit_a = double.parse (_text);
             settings.last_input_calculus_lower_lim = _text;
         }
 
         [GtkCallback]
         public void set_limit_b (Gtk.Editable entry) {
-            var _text = clean_number_string(entry.text);
+            var _text = clean_number_string (entry.text);
             limit_b = double.parse (_text);
             settings.last_input_calculus_upper_lim = _text;
         }
 
         [GtkCallback]
         public void set_limit_x (Gtk.Editable entry) {
-            var _text = clean_number_string(entry.text);
+            var _text = clean_number_string (entry.text);
             limit_x = double.parse (_text);
             settings.last_input_calculus_x = _text;
         }
@@ -147,7 +147,7 @@ namespace Pebbles {
         [GtkCallback]
         public void input () {
             on_input (main_entry.text.replace (get_local_separator_symbol (), ""));
-            settings.last_input_calculus = clean_number_string(main_entry.text);
+            settings.last_input_calculus = clean_number_string (main_entry.text);
         }
 
         [GtkCallback]
@@ -172,9 +172,9 @@ namespace Pebbles {
             if (result != "E") {
                 add_css_class ("fade");
                 Timeout.add (100, () => {
-                    main_label.label = format_number_string(result);
+                    main_label.label = format_number_string (result);
                     remove_css_class ("fade");
-                    settings.last_output_calculus = clean_number_string(main_label.label);
+                    settings.last_output_calculus = clean_number_string (main_label.label);
                     return false;
                 });
             } else {

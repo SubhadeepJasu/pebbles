@@ -244,7 +244,7 @@ namespace Pebbles {
             }
             to_entry.text = window.unit_converter_evaluate (context, conversion_factors,
                 from_entry.text, (int) to_unit.selected, (int) from_unit.selected)
-                .replace(".", get_local_radix_symbol ());
+                .replace (".", get_local_radix_symbol ());
             allow_change = true;
             focused_entry = from_entry;
             focused_entry.grab_focus_without_selecting ();

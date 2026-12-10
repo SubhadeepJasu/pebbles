@@ -7,7 +7,7 @@
   <summary>Perform advanced calculations with ease</summary>
 
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-3.0-or-later</project_license>
+  <project_license>GPL-3.0+</project_license>
 
   <keywords>
     <keyword>Calculator</keyword>
@@ -65,6 +65,13 @@
     </branding>
   <translation type="gettext" source_locale="en_US">com.github.subhadeepjasu.pebbles</translation>
   <launchable type="desktop-id">com.github.subhadeepjasu.pebbles.desktop</launchable>
+
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </recommends>
+
   <screenshots>
     <screenshot type="default" environment="pantheon">
       <caption>Scientific Mode</caption>
@@ -105,6 +112,16 @@
     <content_attribute id="money-gambling">none</content_attribute>
   </content_rating>
   <releases>
+    <release date="2026-12-09" version="3.1.1">
+      <description>
+        <p>Fixed:</p>
+        <ul>
+          <li>Hexadecimal-number support in the Programmer and expression tokenization logic.</li>
+          <li>Local radix and thousands-separator handling across calculators and converters.</li>
+          <li>Decimal-place settings now update calculations immediately.</li>
+        </ul>
+      </description>
+    </release>
     <release date="2026-06-13" version="3.1.0">
       <description>
         <p>New:</p>

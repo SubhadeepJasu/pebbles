@@ -113,7 +113,7 @@ namespace Pebbles {
             var box = new Gtk.Box (VERTICAL, 2);
             set_child (box);
 
-            var input_label = new Gtk.Label (model.input.replace(".", get_local_radix_symbol())) {
+            var input_label = new Gtk.Label (model.input.replace (".", get_local_radix_symbol ())) {
                 halign = END
             };
             input_label.add_css_class ("history-input");

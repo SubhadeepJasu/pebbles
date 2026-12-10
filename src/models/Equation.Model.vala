@@ -19,8 +19,8 @@ namespace Pebbles {
             return index.to_string () + ": " + (radial_coord_mode ? "r" : "y") + " = " + expression;
         }
 
-        public string get_clean_expression() {
-            return clean_number_string(expression);
+        public string get_clean_expression () {
+            return clean_number_string (expression);
         }
     }
 }

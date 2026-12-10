@@ -6,7 +6,6 @@
 
 from io import BytesIO
 from gi.repository import GdkPixbuf
-from gi.repository import Pebbles
 
 class Utils():
     """Utilities"""

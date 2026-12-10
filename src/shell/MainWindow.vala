@@ -517,7 +517,7 @@ namespace Pebbles {
                 gen.set_root (root);
 
                 object.set_string_member ("context", Context.SCIENTIFIC);
-                object.set_string_member ("input", clean_number_string(input));
+                object.set_string_member ("input", clean_number_string (input));
                 object.set_int_member ("angleMode", (int) Pebbles.Settings.get_default ().global_angle_unit);
                 object.set_int_member ("memoryOp", memory_op);
 
@@ -554,7 +554,7 @@ namespace Pebbles {
                 var __settings = Pebbles.Settings.get_default ();
 
                 object.set_string_member ("context", Context.CALCULUS);
-                object.set_string_member ("input", clean_number_string(input));
+                object.set_string_member ("input", clean_number_string (input));
                 object.set_boolean_member ("integralMode", integral_mode);
                 object.set_double_member ("limitA", lim_a);
                 object.set_double_member ("limitB", lim_b);
@@ -576,7 +576,7 @@ namespace Pebbles {
                 gen.set_root (root);
 
                 object.set_string_member ("context", Context.PROGRAMMER);
-                object.set_string_member ("input", clean_number_string(input));
+                object.set_string_member ("input", clean_number_string (input));
                 object.set_int_member ("numberSystem", (int) number_system);
                 object.set_int_member ("wordLength", (int) word_length);
                 object.set_int_member ("memoryOp", memory_op);
@@ -747,10 +747,10 @@ namespace Pebbles {
             });
 
             Idle.add_once (() => {
-                on_change_decimal_places(settings.decimal_places);
+                on_change_decimal_places (settings.decimal_places);
             });
 
-            settings.changed["decimal-places"].connect((key) => {
+            settings.changed["decimal-places"].connect ((key) => {
                 on_change_decimal_places (settings.decimal_places);
             });
         }
@@ -1184,7 +1184,7 @@ namespace Pebbles {
             gen.set_root (root);
 
             object.set_string_member ("context", context);
-            object.set_string_member ("input", clean_number_string(input));
+            object.set_string_member ("input", clean_number_string (input));
             object.set_int_member ("unit1", unit1_index);
             object.set_int_member ("unit2", unit2_index);
 

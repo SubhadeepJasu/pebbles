@@ -116,7 +116,7 @@ namespace Pebbles {
         construct {
             plot_area.set_draw_func (draw_figure);
             settings = Pebbles.Settings.get_default ();
-            main_label.label = format_number_string(settings.last_output_statistics);
+            main_label.label = format_number_string (settings.last_output_statistics);
 
             add_tick_callback (() => {
                 if (plot_width != plot_area.get_width () || plot_height != plot_area.get_height ()) {
@@ -404,7 +404,7 @@ namespace Pebbles {
                 Timeout.add (100, () => {
                     main_label.label = format_number_string (result);
                     remove_css_class ("fade");
-                    settings.last_output_statistics = clean_number_string(result);
+                    settings.last_output_statistics = clean_number_string (result);
                     return false;
                 });
             } else {

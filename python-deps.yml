@@ -12,8 +12,8 @@ build-options:
     PATH: /app/bin:/usr/bin:/usr/lib/sdk/gfortran-62/bin
 sources:
   - type: file
-    url:  https://files.pythonhosted.org/packages/a5/9d/3584b9984ca4c047aea75214ce1a4c4c73d849bd71b604264b7f5653f8a8/numpy-2.4.6-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-    sha256: a7830bab239b79cda9c08c2da014761cafb48da6150e1da17ac06283f43b6089
+    url:  https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+    sha256: 704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507
     only-arches:
       - x86_64
     x-checker-data:
@@ -21,8 +21,8 @@ sources:
       name: numpy
 
   - type: file
-    url: https://files.pythonhosted.org/packages/bb/c5/7b863a97a91671a0338f4253bd3b5a3d3852f0692dae91711c9f4a10e787/numpy-2.4.6-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
-    sha256: 72fbe16c6fac95aedf5937fa873445cec2110be35d8a4e9433d7501fd98dae6b
+    url: https://files.pythonhosted.org/packages/c2/22/82184e9a5b50a4a298e9f8fe0bd8cfc483672dbfea8a3b57c78e2376b139/numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+    sha256: a0750f2156d53446caca85663d0b65d67214e1664b9050454a731ea1418d176a
     only-arches:
       - aarch64
     x-checker-data:
@@ -30,8 +30,8 @@ sources:
       name: numpy
 
   - type: file
-    url: https://files.pythonhosted.org/packages/68/77/8f93ecbde1a4d11dfd460cd19a0c159f5487352e751fa87f5d78cc9db08e/contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-    sha256: f1219a8898523cba821085f2da8a1b962cc696325763f09d7f93538ba43b2d70
+    url: https://files.pythonhosted.org/packages/78/f9/b6831508960d559581c448532ba4df312217072975486dbf2b24fcc5b76f/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+    sha256: 875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591
     only-arches:
       - x86_64
     x-checker-data:
@@ -72,8 +72,8 @@ sources:
       packagetype: bdist_wheel
 
   - type: file
-    url: https://files.pythonhosted.org/packages/2b/0a/7b98e1e119878a27ba8618ca1e18b14f992ff1eda40f47bccccf4de44121/kiwisolver-1.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-    sha256: 332b4f0145c30b5f5ad9374881133e5aa64320428a57c2c2b61e9d891a51c2f3
+    url: https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+    sha256: 34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38
     only-arches:
       - x86_64
     x-checker-data:
@@ -81,8 +81,8 @@ sources:
       name: kiwisolver
 
   - type: file
-    url: https://files.pythonhosted.org/packages/18/d8/55638d89ffd27799d5cc3d8aa28e12f4ce7a64d67b285114dbedc8ea4136/kiwisolver-1.5.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl
-    sha256: 0c50b89ffd3e1a911c69a1dd3de7173c0cd10b130f56222e57898683841e4f96
+    url: https://files.pythonhosted.org/packages/6f/35/09c58daac34e6f6ea5c6dee0094b422118e5a7c265586008a95fd135ac5f/kiwisolver-1.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl
+    sha256: d27c2123977cb9269c30a49ba45f03a4323017ef693e19db4ec9dbe1299a3002
     only-arches:
       - aarch64
     x-checker-data:
@@ -90,8 +90,19 @@ sources:
       name: kiwisolver
 
   - type: file
-    url: https://files.pythonhosted.org/packages/8c/21/c2bcdd5906101a30244eaffc1b6e6ce71a31bd0742a01eb89e660ebfac2d/pillow-12.2.0.tar.gz
-    sha256: a830b1a40919539d07806aa58e1b114df53ddd43213d9c8b75847eee6c0182b5
+    url: https://files.pythonhosted.org/packages/e9/9e/c05e19657fd57841e476be1ab46c4d501bffbadbafdc31a6d665f8b737b6/pillow-12.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+    sha256: b86024e52a1b269467a802258c25521e6d742349d760728092e1bc2d135b4d76
+    only-arches:
+      - x86_64
+    x-checker-data:
+      type: pypi
+      name: Pillow
+
+  - type: file
+    url: https://files.pythonhosted.org/packages/de/af/4e8e6869cbed569d43c416fad3dc4ecb944cb5d9492defaed89ddd6fe871/pillow-12.2.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+    sha256: 03e7e372d5240cc23e9f07deca4d775c0817bffc641b01e9c3af208dbd300987
+    only-arches:
+      - aarch64
     x-checker-data:
       type: pypi
       name: Pillow
@@ -105,8 +116,8 @@ sources:
       packagetype: bdist_wheel
 
   - type: file
-    url: https://files.pythonhosted.org/packages/a4/c0/1117d53077e3ac3152503a84e9cf7a5c239576805ee71276e80c2aaa7471/matplotlib-3.11.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-    sha256: be152b7570324dc8d01574cc9474dd2d803237acf528bcbb5b211fa347461a09
+    url: https://files.pythonhosted.org/packages/b8/90/2b3fd67ee273163faeda6d514be70b5596eaa0fd77b60ffc294ad0b34f5f/matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+    sha256: df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27
     only-arches:
       - x86_64
     x-checker-data:
@@ -114,8 +125,8 @@ sources:
       name: matplotlib
 
   - type: file
-    url: https://files.pythonhosted.org/packages/92/7e/e937138daffad65b71bf831a377809dcbc830fb4f31a31e067dc1faa2575/matplotlib-3.11.0-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl
-    sha256: 126f256df600652d7e4b394cf3164ff75210a00038f287c95a012a6f58d0e83f
+    url: https://files.pythonhosted.org/packages/f4/84/32549e7a462dc311aed2ab62e5d2538028840b5c53a8be0195c789937c3d/matplotlib-3.11.2-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl
+    sha256: 1b9a7ad579856284135e401ecc918c5f8a017ee30539298862a109f51b971710
     only-arches:
       - aarch64
     x-checker-data:
