@@ -9,11 +9,23 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
 
-  <supports>
-    <control>pointing</control>
-    <control>keyboard</control>
-    <control>touch</control>
-  </supports>
+  <keywords>
+    <keyword>Calculator</keyword>
+    <keyword>Scientific</keyword>
+    <keyword>Programmer</keyword>
+    <keyword>Calculus</keyword>
+    <keyword>Statistics</keyword>
+    <keyword>Graphing</keyword>
+    <keyword>Plotting</keyword>
+    <keyword>Date</keyword>
+    <keyword>Unit Converter</keyword>
+    <keyword>Unit Conversion</keyword>
+    <keyword>Currency Converter</keyword>
+    <keyword>Currency Conversion</keyword>
+    <keyword>Utility</keyword>
+    <keyword>Pantheon</keyword>
+    <keyword>elementary OS</keyword>
+  </keywords>
 
   <description>
     <p>An advanced calculator that helps you with complicated calculations in your homework</p>
