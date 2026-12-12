@@ -27,12 +27,6 @@
     <keyword>elementary OS</keyword>
   </keywords>
 
-  <supports>
-    <control>pointing</control>
-    <control>keyboard</control>
-    <control>touch</control>
-  </supports>
-
   <description>
     <p>An advanced calculator that helps you with complicated calculations in your homework</p>
     <p>Features:</p>
