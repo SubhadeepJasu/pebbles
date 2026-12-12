@@ -112,7 +112,7 @@
     <content_attribute id="money-gambling">none</content_attribute>
   </content_rating>
   <releases>
-    <release date="2026-12-10" version="3.1.1">
+    <release date="2026-12-12" version="3.1.1">
       <description>
         <p>Fixed:</p>
         <ul>
